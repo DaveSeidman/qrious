@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@500;600;700&display=swap');
+
+:root { font-family: Inter, Arial, sans-serif; color: #080808; background: #fff; font-synthesis: none; }
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button { color: inherit; font: inherit; }
+
+.game { min-height: 100vh; }
+
+.board-column { min-height: 100vh; padding: 30px clamp(25px, 5vw, 76px) 34px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.board-column h1 { margin: 0 0 18px; text-align: center; font: 500 24px 'DM Mono', Courier, monospace; letter-spacing: .02em; }
+.maze-wrap { position: relative; width: min(100%, 690px); }
+.maze-wrap svg { display: block; width: 100%; background: white; touch-action: none; cursor: crosshair; user-select: none; }
+.qr-board-background { fill: #f3f3f3; }
+.start-marker { position: absolute; z-index: 2; transform: translate(-100%, -50%); display: flex; align-items: center; pointer-events: none; }
+.start-marker b { color: #f6d978; font: 600 27px DM Mono, monospace; }
+.exit-marker { color: #777; fill: currentColor; stroke: currentColor; stroke-width: .1; vector-effect: non-scaling-stroke; }
+.exit-marker.winning { color: #701418; }
+.goal-star { fill: #ffc928; stroke: none; }
+.debug-route { fill: #777; }
+.debug-target { fill: #000; opacity: .1; }
+.maze-edge-module { fill: #c8c8c8; opacity: .34; }
+.maze-corridor-module { fill: #fff; opacity: 1; }
+.path-voxel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: voxel-pop 120ms cubic-bezier(.2, .9, .25, 1) both;
+}
+.painted-module { fill: #220405; opacity: 1; }
+.highlighted-module { fill: #ffd34e; opacity: .42; }
+.drag-cursor circle:first-child { fill: white; stroke: #111; stroke-width: .13; vector-effect: non-scaling-stroke; }
+.drag-cursor circle:last-child { fill: #111; }
+
+@keyframes voxel-pop {
+  from { opacity: 0; transform: scale(.18); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 880px) {
+  .board-column { min-height: 690px; }
+}
+@media (max-width: 580px) {
+  .board-column { min-height: 480px; padding: 30px 12px; }
+  .board-column h1 { margin-bottom: 14px; font-size: 16px; }
+}
